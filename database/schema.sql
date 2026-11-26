@@ -30,7 +30,6 @@ CREATE TABLE `user_card` (
   `activation_date` DATE NOT NULL,
   `unlocked` TINYINT(1) NOT NULL DEFAULT 0,
   `unlocked_at` DATETIME DEFAULT NULL,
-  `unlocked_at` DATETIME DEFAULT NULL,
   `failed_attempts` INT NOT NULL DEFAULT 0,
   `blocked_until` DATETIME DEFAULT NULL,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -39,7 +38,6 @@ CREATE TABLE `user_card` (
   PRIMARY KEY (`id_user`, `id_card`),
 
   UNIQUE KEY `uk_user_card_code` (`code`),
-  UNIQUE KEY `uk_user_card_date` (`id_user`, `activation_date`),
 
   KEY `idx_user_card_card` (`id_card`),
 
