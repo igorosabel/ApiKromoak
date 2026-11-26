@@ -8,6 +8,7 @@
 	"log_level": "ERROR",
 	"base_url": "https://apikromoak.osumi.es/",
 	"timezone": "Europe/Madrid",
+	"allow-cross-origin": true,
 	"extra": {
 		"secret": "supersecret"
 	}
