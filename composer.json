@@ -28,6 +28,11 @@
 			"Osumi\\OsumiFramework\\App\\": "src/"
 		}
 	},
+	"scripts": {
+		"test": "@php vendor/bin/phpunit",
+		"test:unit": "@php vendor/bin/phpunit --testsuite Unit",
+		"test:integration": "@php vendor/bin/phpunit --testsuite Integration"
+	},
 	"config": {
 		"preferred-install": "dist",
 		"sort-packages": true,

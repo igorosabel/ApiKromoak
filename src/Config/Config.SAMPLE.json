@@ -7,6 +7,7 @@
 	},
 	"log_level": "ERROR",
 	"base_url": "https://apikromoak.osumi.es/",
+	"timezone": "Europe/Madrid",
 	"extra": {
 		"secret": "supersecret"
 	}
