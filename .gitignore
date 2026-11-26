@@ -3,5 +3,6 @@
 /composer.lock
 /src/Config/Config.json
 /storage/cards/
+/storage/private/
 /database/seed.local.sql
 /.phpunit.cache/
