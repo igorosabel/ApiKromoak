@@ -1,0 +1,13 @@
+{
+	"db": {
+		"host": "localhost",
+		"user": "kromoak",
+		"pass": "pasahitza",
+		"name": "kromoak"
+	},
+	"log_level": "ERROR",
+	"base_url": "https://apikromoak.osumi.es/",
+	"extra": {
+		"secret": "supersecret"
+	}
+}
