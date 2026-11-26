@@ -2,3 +2,6 @@
 /ofw/
 /composer.lock
 /src/Config/Config.json
+/storage/cards/
+/database/seed.local.sql
+/.phpunit.cache/
