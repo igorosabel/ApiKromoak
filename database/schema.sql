@@ -30,6 +30,9 @@ CREATE TABLE `user_card` (
   `activation_date` DATE NOT NULL,
   `unlocked` TINYINT(1) NOT NULL DEFAULT 0,
   `unlocked_at` DATETIME DEFAULT NULL,
+  `unlocked_at` DATETIME DEFAULT NULL,
+  `failed_attempts` INT NOT NULL DEFAULT 0,
+  `blocked_until` DATETIME DEFAULT NULL,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` DATETIME DEFAULT NULL,
 

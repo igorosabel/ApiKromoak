@@ -64,12 +64,21 @@ class UnlockCardComponent extends OComponent {
 
 			'not_found' => 404,
 
+			'too_many_attempts' => 429,
+
 			default => 500
 		};
 
+		$headers = [];
+
+		if ($result['status'] === 'too_many_attempts') {
+			$headers['Retry-After'] = (string) $result['retry_after'];
+		}
+
 		return JsonResponse::create(
 			$result,
-			$status_code
+			$status_code,
+			$headers
 		);
 	}
 }

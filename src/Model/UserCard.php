@@ -57,6 +57,21 @@ class UserCard extends OModel {
 	)]
 	public ?string $unlocked_at;
 
+	#[OField(
+		comment: 'Number of failed unlock attempts',
+		nullable: false,
+		type: OField::NUMBER,
+		default: 0
+	)]
+	public ?int $failed_attempts;
+
+	#[OField(
+		comment: 'Temporary unlock block expiration in UTC',
+		nullable: true,
+		type: OField::DATETIME
+	)]
+	public ?string $blocked_until;
+
 	#[OCreatedAt(
 		comment: ''
 	)]

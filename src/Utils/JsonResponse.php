@@ -15,12 +15,14 @@ final class JsonResponse {
 	 *
 	 * @param array $data Response data.
 	 * @param int $status_code HTTP status code.
+	 * @param array<string, string> $headers Additional response headers.
 	 * @return OStreamResponse JSON HTTP response.
 	 * @throws Throwable If the response cannot be created.
 	 */
 	public static function create(
 		array $data,
-		int $status_code = 200
+		int $status_code = 200,
+		array $headers = []
 	): OStreamResponse {
 		$json = json_encode(
 			$data,
@@ -50,13 +52,15 @@ final class JsonResponse {
 				);
 			}
 
+			$default_headers = [
+				'Content-Type' => 'application/json; charset=utf-8',
+				'Cache-Control' => 'no-store',
+				'X-Content-Type-Options' => 'nosniff'
+			];
+
 			return new OStreamResponse(
 				$stream,
-				[
-					'Content-Type' => 'application/json; charset=utf-8',
-					'Cache-Control' => 'no-store',
-					'X-Content-Type-Options' => 'nosniff'
-				],
+				$default_headers + $headers,
 				$status_code
 			);
 		} catch (Throwable $e) {

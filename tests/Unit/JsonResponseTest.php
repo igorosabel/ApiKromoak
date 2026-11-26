@@ -172,4 +172,48 @@ final class JsonResponseTest extends TestCase {
 			$response->close();
 		}
 	}
+
+	/**
+	 * Verify that additional HTTP headers are included in the response.
+	 *
+	 * @return void
+	 */
+	public function testAdditionalResponseHeaders(): void {
+		$response = JsonResponse::create(
+			[
+				'status' => 'too_many_attempts',
+				'retry_after' => 1800
+			],
+			429,
+			[
+				'Retry-After' => '1800'
+			]
+		);
+
+		try {
+			$headers = $response->getHeaders();
+
+			self::assertSame(
+				429,
+				$response->getStatusCode()
+			);
+
+			self::assertSame(
+				'1800',
+				$headers['Retry-After']
+			);
+
+			self::assertSame(
+				'application/json; charset=utf-8',
+				$headers['Content-Type']
+			);
+
+			self::assertSame(
+				'no-store',
+				$headers['Cache-Control']
+			);
+		} finally {
+			$response->close();
+		}
+	}
 }
